@@ -1,11 +1,11 @@
 // Triton Exports — small site script
 
-// ===== SETTINGS (edit these two lines) =====
+// ===== SETTINGS =====
 // 1. The email address quote requests should go to.
 var CONTACT_EMAIL = "kailin@tritonexports.com";
-// 2. Optional: a free Formspree form ID (https://formspree.io) so quotes arrive
-//    by email without opening the visitor's mail app. Leave "" to skip.
-var FORMSPREE_ID = "";
+// 2. The Formspree form ID (formspree.io). Quote requests are emailed to the
+//    Formspree account's email address.
+var FORMSPREE_ID = "mpprwlzb";
 // ============================================
 
 // Mobile menu
@@ -33,40 +33,46 @@ document.querySelectorAll("[data-email]").forEach(function (el) {
 var form = document.getElementById("quote-form");
 if (form) {
   var status = document.getElementById("form-status");
+  var button = form.querySelector("button[type=submit]");
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var data = new FormData(form);
+    var subject = "Quote request: " + (data.get("Business") || data.get("Name") || "website");
+    data.append("_subject", subject);
+    data.append("_replyto", data.get("Email") || "");
 
-    if (FORMSPREE_ID) {
-      fetch("https://formspree.io/f/" + FORMSPREE_ID, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
+    if (!FORMSPREE_ID) return openEmailApp(data, subject);
+
+    button.disabled = true;
+    fetch("https://formspree.io/f/" + FORMSPREE_ID, {
+      method: "POST",
+      body: data,
+      headers: { Accept: "application/json" }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error();
+        form.reset();
+        showStatus("Thank you. We received your request and will be in touch with a quote soon.");
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error();
-          form.reset();
-          showStatus("Thank you. We received your request and will be in touch with a quote soon.");
-        })
-        .catch(function () {
-          showStatus("Something went wrong. Please email us at " + CONTACT_EMAIL + ".");
-        });
-      return;
-    }
+      .catch(function () {
+        // Backup so no request is lost: open the visitor's email app with everything filled in.
+        openEmailApp(data, subject);
+      })
+      .then(function () { button.disabled = false; });
+  });
 
-    // No form service set up: open the visitor's email app with the details filled in.
+  function openEmailApp(data, subject) {
     var lines = [];
     data.forEach(function (value, key) {
-      if (value) lines.push(key + ": " + value);
+      if (value && key.charAt(0) !== "_") lines.push(key + ": " + value);
     });
-    var subject = "Quote request from " + (data.get("Business") || data.get("Name") || "website");
     window.location.href =
       "mailto:" + CONTACT_EMAIL +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(lines.join("\n"));
-    showStatus("Your email app should open with your request filled in. Just press send.");
-  });
+    showStatus("Your email app should open with your request filled in. Just press send, or email us at " + CONTACT_EMAIL + ".");
+  }
 
   function showStatus(msg) {
     status.textContent = msg;

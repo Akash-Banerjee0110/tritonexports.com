@@ -298,3 +298,6 @@ p { margin: 0 0 1em; }
   .serve-list { grid-template-columns: 1fr; }
   body { font-size: 17px; }
 }
+
+/* Spam trap field on the quote form */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

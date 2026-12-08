@@ -15,13 +15,10 @@ images/        Logo and your photos
 
 1. **Set your email.** Open `js/main.js` and change `CONTACT_EMAIL` on line 5.
    It updates the email shown on every page and where quote requests go.
-2. **Make the quote form send emails directly (recommended).**
-   Right now, pressing "Request a Quote" opens the visitor's own email app with their
-   details filled in. That works, but some people won't press send. To receive requests
-   straight to your inbox:
-   - Create a free account at https://formspree.io and make a new form.
-   - Copy the form ID (the part after `/f/`, like `xyzabcd`).
-   - Paste it into `FORMSPREE_ID` in `js/main.js`.
+2. **Quote form.** Requests are sent through Formspree (formspree.io) and emailed to
+   kailin@tritonexports.com. The form ID is `FORMSPREE_ID` in `js/main.js`. If Formspree
+   ever fails, the visitor's email app opens with the request filled in, so nothing is lost.
+   The free plan covers 50 requests a month; Formspree emails a warning when you get close.
 3. **Swap in your own photos** (see below).
 
 ## Photos
