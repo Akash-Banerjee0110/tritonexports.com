@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Quote | Triton Exports</title>
+  <meta name="description" content="Request a quote from Triton Exports, a supplier serving businesses of every size.">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo-mark.svg" alt="">Triton <span>Exports</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="index.html#products">Products</a>
+        <a href="index.html#who-we-serve">Who We Serve</a>
+        <a href="about.html">About Us</a>
+        <a class="btn btn-primary" href="quote.html" aria-current="page">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container quote-grid">
+        <div class="quote-aside">
+          <span class="eyebrow">Request a quote</span>
+          <h1>Let's talk about your order.</h1>
+          <p>Every business is different, so we price each order individually. Fill out the form and we will get back to you with a quote.</p>
+          <p>Helpful details to include:</p>
+          <ul>
+            <li>Which products you are interested in</li>
+            <li>About how many units you need</li>
+            <li>Sizes and colors</li>
+            <li>Whether this is a one-time or recurring order</li>
+            <li>When you need it by</li>
+          </ul>
+          <p>Prefer email? Reach us at <a data-email href="#"></a>.</p>
+        </div>
+
+        <form class="form" id="quote-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="business">Business name</label>
+              <input id="business" name="Business" type="text" autocomplete="organization" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="Email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="Phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="type">Type of business</label>
+              <select id="type" name="Business type" required>
+                <option value="">Select one</option>
+                <option>Trampoline park / play center</option>
+                <option>Pilates / yoga / barre studio</option>
+                <option>Hospital or clinic</option>
+                <option>Senior living</option>
+                <option>Physical therapy</option>
+                <option>Gym or fitness center</option>
+                <option>Hotel or spa</option>
+                <option>Retail / reseller</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qty">Estimated quantity</label>
+              <select id="qty" name="Quantity" required>
+                <option value="">Select one</option>
+                <option>Under 1,000 units</option>
+                <option>1,000 units or more</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="products">Products you are interested in</label>
+            <input id="products" name="Products" type="text" placeholder="For example: grip socks, or describe what you need" required>
+          </div>
+          <div class="field">
+            <label for="details">Tell us more <span class="opt">(optional)</span></label>
+            <textarea id="details" name="Details" placeholder="Sizes, colors, timeline, recurring orders..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Request a Quote</button>
+          <p class="form-note">No commitment. We will only use your information to respond to your request.</p>
+          <p class="form-status hidden" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html"><img src="images/logo-mark.svg" alt="">Triton <span>Exports</span></a>
+          <p style="margin-top:12px"><a data-email href="#"></a></p>
+        </div>
+        <nav>
+          <a href="index.html#products">Products</a>
+          <a href="index.html#who-we-serve">Who We Serve</a>
+          <a href="about.html">About Us</a>
+          <a href="quote.html">Request a Quote</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">&copy; <span data-year></span> Triton Exports. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
